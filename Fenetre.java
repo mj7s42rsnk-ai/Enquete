@@ -28,7 +28,7 @@ public class Fenetre extends JFrame {
         zoneImage.setVisible(false);
         add(zoneImage, BorderLayout.NORTH);
 
-        zoneTexte.setFont(new Font("Georgia", Font.PLAIN, 22));
+        zoneTexte.setFont(new Font("Monospaced", Font.PLAIN, 22));
         zoneTexte.setBackground(new Color(24, 26, 32));
         zoneTexte.setForeground(Color.WHITE);
         zoneTexte.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
@@ -59,7 +59,7 @@ public class Fenetre extends JFrame {
     public void afficherChoixSuspect() {
         zoneImage.setVisible(false);
         etape="CHOIX";
-        zoneTexte.setText("Interroger les suspects");
+        zoneTexte.setText("Interroger les suspects et récolter des indices afin de découvrir qui a tué Simon.");
         
         for (int i=0; i<3; i++) {
             boutons[i].setVisible(true);
