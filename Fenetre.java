@@ -6,6 +6,7 @@ public class Fenetre extends JFrame {
     private JTextArea zoneTexte;
     private JButton[] boutons = new JButton[3];
     private String etape= "DEBUT";
+    private JLabel zoneImage;
 
     public Fenetre(Enquete enquete) {
         this.enquete=enquete;
@@ -19,6 +20,18 @@ public class Fenetre extends JFrame {
         zoneTexte.setEditable(false);
         zoneTexte.setLineWrap(true);
         zoneTexte.setWrapStyleWord(true);
+
+        getContentPane().setBackground(new Color(24, 26, 32));
+
+        zoneImage = new JLabel();
+        zoneImage.setHorizontalAlignment(JLabel.CENTER);
+        zoneImage.setVisible(false);
+        add(zoneImage, BorderLayout.NORTH);
+
+        zoneTexte.setFont(new Font("Georgia", Font.PLAIN, 22));
+        zoneTexte.setBackground(new Color(24, 26, 32));
+        zoneTexte.setForeground(Color.WHITE);
+        zoneTexte.setBorder(BorderFactory.createEmptyBorder(30, 50, 30, 50));
         add(zoneTexte, BorderLayout.CENTER);
 
         JPanel panneauBoutons = new JPanel(new GridLayout(1,3));
@@ -35,6 +48,7 @@ public class Fenetre extends JFrame {
     }
 
     public void debut() {
+        zoneImage.setVisible(false);
         zoneTexte.setText(enquete.getContexte());
         boutons[0].setVisible(true);
         boutons[0].setText("OK");
@@ -43,6 +57,7 @@ public class Fenetre extends JFrame {
     }
 
     public void afficherChoixSuspect() {
+        zoneImage.setVisible(false);
         etape="CHOIX";
         zoneTexte.setText("Interroger les suspects");
         
@@ -56,6 +71,15 @@ public class Fenetre extends JFrame {
     public void afficherDialogue(Suspect s) {
         zoneTexte.setText(s.getDialogues()[enquete.getPhase()-1]);
 
+        String img = "couple.jpg";
+        if (s.getNom().equals("Simone")) img = "simone.jpg";
+        else if (s.getNom().equals("Daniel")) img = "daniel.jpg";
+
+        ImageIcon icone = new ImageIcon(img);
+        Image redim = icone.getImage().getScaledInstance(640, 360, Image.SCALE_SMOOTH);
+        zoneImage.setIcon(new ImageIcon(redim));
+        zoneImage.setVisible(true);
+
         etape="DIALOGUE";
 
         boutons[0].setEnabled(true);
@@ -68,6 +92,8 @@ public class Fenetre extends JFrame {
     public void afficherIndices() {
         etape="INDICES";
 
+        zoneImage.setVisible(false);
+
         zoneTexte.setText(enquete.getIndices());
 
         boutons[0].setText("OK");
@@ -77,6 +103,7 @@ public class Fenetre extends JFrame {
 
     public void afficherAccuse() {
         etape="ACCUSATION";
+        zoneImage.setVisible(false);
         zoneTexte.setText("Qui est le coupable ?");
 
         for (int i =0;i<3;i++){boutons[i].setEnabled(true); boutons[i].setVisible(true);}
@@ -87,6 +114,7 @@ public class Fenetre extends JFrame {
     }
 
     public void fin(boolean trouve) {
+        zoneImage.setVisible(false);
 
         if (trouve) {
             zoneTexte.setText(enquete.getVictoire());
